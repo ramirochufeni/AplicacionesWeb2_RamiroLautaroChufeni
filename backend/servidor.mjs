@@ -1,35 +1,50 @@
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import rutasAPI from './api-crud/rutas/rutasAPI.mjs';
 import { conectarMongoDB } from './api-crud/configuraciones/conexion.mongodb.mjs';
 
-const PUERTO = 3000;
+const PUERTO = Number(process.env.PORT) || 3000;
+const PRODUCCION = process.env.NODE_ENV === 'production';
 
 const servidor = express();
 
-servidor.use(cors({
-    origin: 'http://localhost:4321',
-    credentials: true
-}));
+// CORS sólo hace falta cuando el frontend local usa otro puerto.
+if (!PRODUCCION) {
+    servidor.use(cors({
+        origin: 'http://localhost:4321',
+        credentials: true
+    }));
+}
 
 servidor.use(express.json());
 servidor.use(cookieParser());
 
-servidor.use(rutasAPI);
+// En Render usamos un único origen: /api para el backend y el resto para Astro.
+if (PRODUCCION) {
+    servidor.use('/api', rutasAPI);
 
-servidor.get('/', (peticion, respuesta) => {
-    respuesta.send('Servidor funcionando correctamente');
-});
+    const rutaFrontend = resolve(dirname(fileURLToPath(import.meta.url)), '../frontend/dist');
+    servidor.use(express.static(rutaFrontend));
+} else {
+    // Conservar las rutas originales al desarrollar localmente.
+    servidor.use(rutasAPI);
+
+    servidor.get('/', (peticion, respuesta) => {
+        respuesta.send('Servidor funcionando correctamente');
+    });
+}
 
 // Conectar MongoDB antes de iniciar el servidor
 async function iniciarServidor() {
     try {
         await conectarMongoDB();
 
-        servidor.listen(PUERTO, () => {
-            console.log(`Servidor escuchando en http://localhost:${PUERTO}`);
+        servidor.listen(PUERTO, '0.0.0.0', () => {
+            console.log(`Servidor escuchando en el puerto ${PUERTO}`);
         });
 
     } catch (error) {
