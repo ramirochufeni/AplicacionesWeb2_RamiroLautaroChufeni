@@ -44,6 +44,8 @@
 </header>
 
 <script>
+    // En Render usamos la misma dirección para la web y la API.
+    const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
     const enlaceLogin = document.querySelector<HTMLAnchorElement>('#enlace-login');
     const usuarioSesion = document.querySelector<HTMLSpanElement>('#usuario-sesion');
     const botonCerrar = document.querySelector<HTMLButtonElement>('#boton-cerrar-sesion');
@@ -52,7 +54,7 @@
     async function comprobarSesion() {
         try {
             const respuesta = await fetch(
-                'http://localhost:3000/acceso/sesion',
+                `${API}/acceso/sesion`,
                 {
                     credentials: 'include'
                 }
@@ -84,7 +86,7 @@
     botonCerrar?.addEventListener('click', async () => {
         try {
             const respuesta = await fetch(
-                'http://localhost:3000/acceso/cerrar',
+                `${API}/acceso/cerrar`,
                 {
                     method: 'POST',
                     credentials: 'include'
