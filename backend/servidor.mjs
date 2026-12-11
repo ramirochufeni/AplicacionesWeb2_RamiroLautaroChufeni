@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 import rutasAPI from './api-crud/rutas/rutasAPI.mjs';
 import { conectarMongoDB } from './api-crud/configuraciones/conexion.mongodb.mjs';
+import { comprobarClavesJwt } from './api-crud/utilidades/util.jwt.mjs';
 
 const PUERTO = Number(process.env.PORT) || 3000;
 const PRODUCCION = process.env.NODE_ENV === 'production';
 
 const servidor = express();
 
-// CORS sólo hace falta cuando el frontend local usa otro puerto.
+// CORS solo hace falta cuando el frontend local usa otro puerto.
 if (!PRODUCCION) {
     servidor.use(cors({
         origin: 'http://localhost:4321',
@@ -41,6 +42,10 @@ if (PRODUCCION) {
 // Conectar MongoDB antes de iniciar el servidor
 async function iniciarServidor() {
     try {
+        if (PRODUCCION) {
+            comprobarClavesJwt();
+        }
+
         await conectarMongoDB();
 
         servidor.listen(PUERTO, '0.0.0.0', () => {
