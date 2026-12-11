@@ -145,6 +145,8 @@ import Header from '../components/Header.astro';
 </Layout>
 
 <script>
+    // En Render usamos la misma dirección para la web y la API.
+    const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
     const formulario = document.querySelector<HTMLFormElement>('#formulario-registro');
     const mensaje = document.querySelector<HTMLParagraphElement>('#mensaje-registro');
     const boton = document.querySelector<HTMLButtonElement>('#boton-registro');
@@ -177,7 +179,7 @@ import Header from '../components/Header.astro';
 
         try {
             const respuesta = await fetch(
-                'http://localhost:3000/usuarios/registro',
+                `${API}/usuarios/registro`,
                 {
                     method: 'POST',
                     headers: {

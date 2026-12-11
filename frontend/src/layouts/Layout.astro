@@ -34,11 +34,13 @@ const {
 </html>
 
 <script>
+    // En Render usamos la misma dirección para la web y la API.
+    const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
     // Comprobar si el visitante tiene una sesión iniciada
     async function comprobarAcceso() {
         try {
             const respuesta = await fetch(
-                'http://localhost:3000/acceso/sesion',
+                `${API}/acceso/sesion`,
                 {
                     credentials: 'include'
                 }

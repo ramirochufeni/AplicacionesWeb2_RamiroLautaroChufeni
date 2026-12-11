@@ -113,7 +113,7 @@ import Header from '../components/Header.astro';
             precio: number;
         }
 
-        const API = 'http://localhost:3000';
+        const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
 
         const formulario = document.querySelector<HTMLFormElement>(
             '#formulario-turno'

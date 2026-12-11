@@ -35,6 +35,8 @@
 </section>
 
 <script>
+    // En Render usamos la misma dirección para la web y la API.
+    const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
     // Elementos del carrito
     const contenedor = document.querySelector('#carrito-contenido');
     const resumen = document.querySelector('#resumen-carrito');
@@ -298,7 +300,7 @@
 
         try {
             const respuesta = await fetch(
-                'http://localhost:3000/ordenes',
+                `${API}/ordenes`,
                 {
                     method: 'POST',
                     headers: {

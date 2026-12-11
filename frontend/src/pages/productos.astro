@@ -29,6 +29,8 @@ import FiltroCategorias from '../components/FiltroCategorias.astro';
     </main>
 
  <script>
+    // En Render usamos la misma dirección para la web y la API.
+    const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
     const contenedor = document.querySelector('#productos');
 
     // Obtener carrito guardado
@@ -101,7 +103,7 @@ function actualizarContadorCarrito() {
 
     async function cargarProductos(categoria = '') {
         try {
-            let url = 'http://localhost:3000/productos';
+            let url = `${API}/productos`;
 
             if (categoria) {
                 url += `?categoria=${encodeURIComponent(categoria)}`;

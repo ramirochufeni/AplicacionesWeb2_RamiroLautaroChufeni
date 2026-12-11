@@ -75,6 +75,8 @@ import Header from '../components/Header.astro';
 </Layout>
 
 <script>
+    // En Render usamos la misma dirección para la web y la API.
+    const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
     const formulario = document.querySelector<HTMLFormElement>('#formulario-login');
     const mensaje = document.querySelector<HTMLParagraphElement>('#mensaje-login');
     const boton = document.querySelector<HTMLButtonElement>('#boton-login');
@@ -94,7 +96,7 @@ import Header from '../components/Header.astro';
         boton.textContent = 'Ingresando...';
 
         try {
-            const respuesta = await fetch('http://localhost:3000/acceso/verificar', {
+            const respuesta = await fetch(`${API}/acceso/verificar`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
