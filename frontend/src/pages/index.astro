@@ -150,6 +150,8 @@ import Header from '../components/Header.astro';
     </main>
 
     <script>
+    // En Render usamos la misma dirección para la web y la API.
+    const API = import.meta.env.PROD ? '/api' : 'http://localhost:3000';
         const contenedorServicios =
             document.querySelector('#lista-servicios');
 
@@ -159,7 +161,7 @@ import Header from '../components/Header.astro';
         async function cargarServicios() {
             try {
                 const respuesta = await fetch(
-                    'http://localhost:3000/servicios'
+                    `${API}/servicios`
                 );
 
                 const servicios = await respuesta.json();
@@ -219,7 +221,7 @@ import Header from '../components/Header.astro';
         async function cargarProductosDestacados() {
             try {
                 const respuesta = await fetch(
-                    'http://localhost:3000/productos'
+                    `${API}/productos`
                 );
 
                 const productos = await respuesta.json();
