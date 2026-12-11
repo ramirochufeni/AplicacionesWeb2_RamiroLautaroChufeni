@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import rutasAPI from './api-crud/rutas/rutasAPI.mjs';
 import { conectarMongoDB } from './api-crud/configuraciones/conexion.mongodb.mjs';
 import { comprobarClavesJwt } from './api-crud/utilidades/util.jwt.mjs';
+import { cargarDatosIniciales } from './scripts/cargar-datos-iniciales.mjs';
 
 const PUERTO = Number(process.env.PORT) || 3000;
 const PRODUCCION = process.env.NODE_ENV === 'production';
@@ -47,6 +48,11 @@ async function iniciarServidor() {
         }
 
         await conectarMongoDB();
+
+        // Para cargar una sola vez el catálogo de muestra en Atlas.
+        if (PRODUCCION && process.env.CARGAR_DATOS_INICIALES === 'true') {
+            await cargarDatosIniciales();
+        }
 
         servidor.listen(PUERTO, '0.0.0.0', () => {
             console.log(`Servidor escuchando en el puerto ${PUERTO}`);
